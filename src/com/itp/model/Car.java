@@ -1,16 +1,21 @@
 package com.itp.model;
 
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.beans.factory.InitializingBean;
 
-public class Car {
+public class Car implements InitializingBean, DisposableBean 
+{
 	private String carModel;
 	private String carMfg;
 	private String carColor;
 	private double carPrice;
-	
+
 	Engine engine;
 	Gear gear;
-	
-	public Car() {}
+
+	public Car() {
+	}
+
 	public Car(String carModel, String carMfg, String carColor, double carPrice) {
 		super();
 		this.carModel = carModel;
@@ -18,6 +23,7 @@ public class Car {
 		this.carColor = carColor;
 		this.carPrice = carPrice;
 	}
+
 	public Car(String carModel, String carMfg, String carColor, double carPrice, Engine engine, Gear gear) {
 		super();
 		this.carModel = carModel;
@@ -27,47 +33,74 @@ public class Car {
 		this.engine = engine;
 		this.gear = gear;
 	}
+
 	public String getCarModel() {
 		return carModel;
 	}
+
 	public void setCarModel(String carModel) {
 		this.carModel = carModel;
 	}
+
 	public String getCarMfg() {
 		return carMfg;
 	}
+
 	public void setCarMfg(String carMfg) {
 		this.carMfg = carMfg;
 	}
+
 	public String getCarColor() {
 		return carColor;
 	}
+
 	public void setCarColor(String carColor) {
 		this.carColor = carColor;
 	}
+
 	public double getCarPrice() {
 		return carPrice;
 	}
+
 	public void setCarPrice(double carPrice) {
 		this.carPrice = carPrice;
 	}
+
 	public Engine getEngine() {
 		return engine;
 	}
+
 	public void setEngine(Engine engine) {
 		this.engine = engine;
 	}
+
 	public Gear getGear() {
 		return gear;
 	}
+
 	public void setGear(Gear gear) {
 		this.gear = gear;
 	}
+
+	@Override
+	public void afterPropertiesSet() {
+		System.out.println("Engine Initialization Logic executed");
+	}
+
+	@Override
+	public void destroy() {
+		System.out.println("Engine Cleanup Logic executed");
+	}
+
 	@Override
 	public String toString() {
 		return "Car [carModel=" + carModel + ", carMfg=" + carMfg + ", carColor=" + carColor + ", carPrice=" + carPrice
 				+ ", engine=" + engine + ", gear=" + gear + "]";
 	}
-	
-	
+	public void init() {
+		System.out.println("Starting constructor");
+	}
+	public void end() {
+		System.out.println("Constructor closing");
+	}
 }
